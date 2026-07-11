@@ -15,4 +15,20 @@ class Post extends Model
             'visibility' => PostVisibility::class,
         ];
     }
+
+    public function author()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class)
+            ->whereNull('parent_id');
+    }
+
+    public function likes()
+    {
+        return $this->morphMany(Like::class, 'likeable');
+    }
 }
