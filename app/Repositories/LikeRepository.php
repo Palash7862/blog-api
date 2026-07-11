@@ -12,7 +12,7 @@ readonly class LikeRepository
      */
     public function findLikeByModelAndUser(Model $likeable, int $userId): ?Like
     {
-        return $likeable->likes()->where('user_id', $userId)->first();
+        return $likeable->likeByUserId('user_id', $userId)->first();
     }
 
     /**

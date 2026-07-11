@@ -35,4 +35,10 @@ class Comment extends Model
     {
         return $this->morphMany(Like::class, 'likeable');
     }
+
+    public function likeByUserId(int $userId)
+    {
+        return $this->morphMany(Like::class, 'likeable')
+            ->where('user_id', $userId);
+    }
 }
